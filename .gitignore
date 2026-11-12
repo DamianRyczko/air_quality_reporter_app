@@ -1,0 +1,18 @@
+# secrets
+.env
+*.pem
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# models and data (downloaded from S3, not versioned)
+model_cache/
+model_runs/
+*.parquet
+*.ubj
+*.cbm
+*.joblib
+*.onnx

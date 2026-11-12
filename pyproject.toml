@@ -1,0 +1,42 @@
+[project]
+name = "air-quality-reporter-app"
+version = "0.1.0"
+description = "Air quality forecasts for Wrocław: Streamlit app"
+requires-python = ">=3.14"
+dependencies = [
+    "boto3>=1.43",
+    "duckdb>=2.0.0",
+    "pandas>=3.1.1",
+    "streamlit==1.66.1",
+    "tzdata>=2026.6",
+    "xgboost-cpu>=3.4",   # same `import xgboost`, without the GPU library plain xgboost pulls in
+]
+
+[dependency-groups]
+dev = [
+    "boto3-stubs[s3]>=1.43.123",
+    "mypy>=2.4.1",
+    "pandas-stubs>=3.1.0.261029",
+    "pytest>=9.2.0",
+    "ruff>=0.17.3",
+]
+
+[tool.ruff]
+line-length = 130
+src = ["src"]   # so `import config` sorts as first-party
+extend-exclude = ["src/ui"]   # the pixel-neubrutal style kit, copied in as-is
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.14"
+files = ["src"]
+mypy_path = "src"   # resolve `import config` the way Streamlit does (it puts the script's folder on sys.path)
+check_untyped_defs = true
+warn_unused_ignores = true
+no_implicit_optional = true
+
+[[tool.mypy.overrides]]
+module = "ui.*"   # the style kit, copied in as-is
+ignore_errors = true

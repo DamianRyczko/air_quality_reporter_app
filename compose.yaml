@@ -1,0 +1,12 @@
+services:
+  air-quality-reporter-app:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ~/.aws:/home/app/.aws:ro   # local runs use your AWS profile; on ECS the task role is used instead
+    env_file:
+      - path: .env      # passed in at run time, never baked into the image
+        required: false
+    environment:
+      AWS_REGION: eu-north-1
