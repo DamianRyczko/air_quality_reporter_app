@@ -25,6 +25,14 @@ run = ["uv run ruff check --fix .", "uv run ruff format ."]
 description = "Ruff and mypy, without changing files"
 run = ["uv run ruff check .", "uv run ruff format --check .", "uv run mypy"]
 
+[tasks.test]
+description = "Tests that need no network"
+run = "uv run pytest"
+
+[tasks.test-contract]
+description = "Checks the real gold files on S3 still have what the app reads (needs AWS access)"
+run = "uv run pytest -m contract"
+
 [tasks.docker]
 description = "Build and run in Docker"
 run = "docker compose up --build"

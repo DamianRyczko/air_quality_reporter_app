@@ -1,0 +1,517 @@
+/*
+  The whole look of the app. theme.py puts this file on the page on every run.
+
+  Colours are not here: theme.py writes the active palette (ui/tokens.py) as
+  --nb-* variables, so the same rules work in the light and the night theme.
+
+  Three kinds of selectors:
+    [data-testid=...], [data-baseweb=...]  Streamlit's own elements
+    .st-key-KEY                            st.container(key="KEY") in app.py / components.py
+    .nb-*                                  HTML written by components.py
+
+  Never write a less-than sign in this file, not even in a comment: Streamlit cleans st.html
+  with DOMPurify, which drops the whole style block when its text looks like a tag.
+*/
+
+:root {
+  --nb-border: 2px;
+  --nb-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --nb-label-spacing: 0.1em;
+}
+
+/* ---------- page frame ---------- */
+
+html,
+body,
+[data-testid="stApp"],
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+  background: var(--nb-bg) !important;
+  color: var(--nb-ink);
+}
+
+/* Streamlit's own header and "running" icon */
+[data-testid="stHeader"],
+[data-testid="stStatusWidget"],
+[data-testid="stDecoration"] {
+  display: none !important;
+}
+
+/* Chart toolbar: only full screen (the last button), so a chart can be read on a phone turned sideways */
+[data-testid="stElementToolbarButton"]:not(:last-child) {
+  display: none !important;
+}
+
+[data-testid="stMainBlockContainer"],
+.block-container {
+  padding: 0 !important;
+  max-width: none !important;
+}
+
+[data-testid="stMarkdownContainer"],
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stWidgetLabel"] {
+  color: inherit;
+}
+
+a {
+  color: var(--nb-accent-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--nb-accent) !important;
+  outline-offset: 2px;
+}
+
+/* top bar: city name on the left, theme switch on the right */
+.st-key-nbbar {
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px 20px;
+  padding: 8px 28px;
+  background: var(--nb-surface);
+  border-top: var(--nb-border) solid var(--nb-line);
+  border-bottom: var(--nb-border) solid var(--nb-line);
+}
+
+.st-key-nbbar > * {
+  flex: 0 0 auto !important;
+  width: auto !important;
+}
+
+.st-key-nbbar > :last-child {
+  margin-left: auto;
+}
+
+/* everything under the top bar */
+.st-key-nbpage {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 28px 36px;
+  gap: 18px;
+}
+
+/* ---------- buttons and segmented controls ---------- */
+
+[data-testid^="stBaseButton"],
+[data-testid="stButtonGroup"] button {
+  min-height: 44px;
+  border: var(--nb-border) solid var(--nb-line) !important;
+  border-radius: 0 !important;
+  background: var(--nb-surface) !important;
+  color: var(--nb-ink) !important;
+}
+
+[data-testid^="stBaseButton"] p,
+[data-testid="stButtonGroup"] button p {
+  font-family: var(--nb-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: inherit !important;
+}
+
+[data-testid^="stBaseButton"]:hover {
+  box-shadow: 3px 3px 0 var(--nb-shadow);
+}
+
+[data-testid="stButtonGroup"] {
+  gap: 0;
+}
+
+[data-testid="stButtonGroup"] button {
+  padding: 0 16px;
+}
+
+[data-testid="stButtonGroup"] button:hover {
+  box-shadow: none;
+}
+
+/* the chosen segment */
+[data-testid="stButtonGroup"] button[aria-checked="true"],
+[data-testid="stBaseButton-segmented_controlActive"] {
+  background: var(--nb-selected) !important;
+  color: var(--nb-on-selected) !important;
+}
+
+/* ---------- widget labels ---------- */
+
+[data-testid="stWidgetLabel"],
+[data-testid="stWidgetLabel"] p {
+  font-family: var(--nb-mono);
+  font-size: 0.72rem;
+  letter-spacing: var(--nb-label-spacing);
+  text-transform: uppercase;
+  color: var(--nb-muted);
+}
+
+/* ---------- multiselect (Streamlit 1.66 builds it with react-aria, there are no data-baseweb attributes) ---------- */
+
+/* the box with the chosen items */
+[data-testid="stMultiSelect"] [role="group"]:has(> [data-testid="stMultiSelectTagsContainer"]) {
+  background: var(--nb-surface) !important;
+  border-color: var(--nb-line) !important;
+  border-radius: 0 !important;
+}
+
+[data-testid="stMultiSelect"] input {
+  color: var(--nb-ink) !important;
+  -webkit-text-fill-color: var(--nb-ink);
+  caret-color: var(--nb-ink);
+}
+
+/* the clear-all and open buttons on the right */
+[data-testid="stMultiSelect"] button svg {
+  color: var(--nb-ink) !important;
+  fill: var(--nb-ink);
+}
+
+/* a chosen item */
+[data-testid="stMultiSelectTagsContainer"] [data-tag] {
+  background: var(--nb-tag-info) !important;
+  border: 1px solid var(--nb-tag-ink);
+  border-radius: 0 !important;
+}
+
+[data-testid="stMultiSelectTagsContainer"] [data-tag] span,
+[data-testid="stMultiSelectTagsContainer"] [data-tag] button,
+[data-testid="stMultiSelectTagsContainer"] [data-tag] svg {
+  color: var(--nb-tag-ink) !important;
+  fill: var(--nb-tag-ink);
+  font-family: var(--nb-mono);
+  font-size: 12px;
+}
+
+/* the list that opens under it */
+[data-testid="stMultiSelectDropdown"] {
+  background: var(--nb-surface-raised) !important;
+  border: var(--nb-border) solid var(--nb-line);
+  border-radius: 0 !important;
+}
+
+[data-testid="stMultiSelectDropdown"] [role="option"] {
+  color: var(--nb-ink) !important;
+  font-family: var(--nb-mono);
+  font-size: 13px;
+}
+
+/* the option under the mouse or the keyboard */
+[data-testid="stMultiSelectDropdown"] [role="option"][data-hovered] [data-item-hl],
+[data-testid="stMultiSelectDropdown"] [role="option"][data-focused] [data-item-hl] {
+  background: var(--nb-accent) !important;
+  color: var(--nb-on-accent) !important;
+}
+
+/* ---------- Streamlit's error box ---------- */
+
+[data-testid="stAlertContainer"] {
+  border: var(--nb-border) solid var(--nb-line);
+  border-radius: 0 !important;
+  background: var(--nb-surface-raised) !important;
+  color: var(--nb-ink) !important;
+}
+
+[data-testid="stAlertContainer"] p {
+  color: var(--nb-ink) !important;
+}
+
+/* ---------- panel: a frame around a chart and its status bar (ui.panel) ---------- */
+
+[class*="st-key-nbpanel_"] {
+  border: var(--nb-border) solid var(--nb-line) !important;
+  border-radius: 0 !important;
+  background: var(--nb-surface);
+}
+
+/* ---------- text pieces ---------- */
+
+.nb-mono {
+  font-family: var(--nb-mono);
+}
+
+.nb-header h1 {
+  margin: 4px 0 0;
+  padding: 0;
+  font-family: var(--nb-mono);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--nb-ink);
+}
+
+.nb-header p {
+  margin: 0;
+  max-width: 720px;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--nb-soft);
+}
+
+.nb-eyebrow {
+  font-family: var(--nb-mono);
+  font-size: 12px;
+  letter-spacing: var(--nb-label-spacing);
+  text-transform: uppercase;
+  color: var(--nb-muted);
+}
+
+/* small bold label above a chart */
+.nb-lbl {
+  font-family: var(--nb-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: var(--nb-label-spacing);
+  text-transform: uppercase;
+  color: var(--nb-ink);
+}
+
+/* section title with a line running to the right: TITLE ───── meta */
+.nb-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 1.5rem 0 0.25rem;
+  font-family: var(--nb-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: var(--nb-label-spacing);
+  text-transform: uppercase;
+  color: var(--nb-ink);
+}
+
+.nb-label-line {
+  flex: 1 1 60px;
+  height: 1px;
+  background: var(--nb-line);
+  opacity: 0.4;
+}
+
+.nb-label-meta {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--nb-muted);
+}
+
+.nb-note {
+  font-size: 13px;
+  color: var(--nb-soft);
+}
+
+.nb-banner {
+  padding: 12px 14px;
+  border: var(--nb-border) solid var(--nb-tag-ink);
+  background: var(--nb-tag-warn);
+  font-size: 14px;
+  color: var(--nb-tag-ink);
+}
+
+.nb-banner b {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--nb-mono);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* ---------- tags ---------- */
+
+.nb-tag {
+  display: inline-block;
+  padding: 2px 6px;
+  border: 1px solid var(--nb-tag-ink);
+  background: var(--nb-tag-neutral);
+  font-family: var(--nb-mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--nb-tag-ink);
+}
+
+.nb-tag-info {
+  background: var(--nb-tag-info);
+}
+
+.nb-tag-highlight {
+  background: var(--nb-tag-highlight);
+}
+
+.nb-tag-warn {
+  background: var(--nb-tag-warn);
+}
+
+.nb-tag-bad {
+  background: var(--nb-tag-bad);
+}
+
+/* ---------- status bar under a chart ---------- */
+
+.nb-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  padding: 10px 16px;
+  border-top: var(--nb-border) solid var(--nb-line);
+  background: var(--nb-surface);
+  font-family: var(--nb-mono);
+  font-size: 12px;
+  color: var(--nb-soft);
+}
+
+.nb-bar-end {
+  margin-left: auto;
+}
+
+/* ---------- weather tiles ---------- */
+
+.nb-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.nb-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border: var(--nb-border) solid var(--nb-line);
+  background: var(--nb-surface);
+}
+
+/* the one emphasised tile: the only hard shadow in the row */
+.nb-stat.on {
+  background: var(--nb-surface-raised);
+  box-shadow: 6px 6px 0 var(--nb-shadow);
+}
+
+.nb-stat-label {
+  font-family: var(--nb-mono);
+  font-size: 11px;
+  letter-spacing: var(--nb-label-spacing);
+  text-transform: uppercase;
+  color: var(--nb-muted);
+}
+
+.nb-stat-value {
+  font-family: var(--nb-mono);
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--nb-ink);
+}
+
+.nb-stat-unit {
+  margin-left: 6px;
+  font-size: 13px;
+  color: var(--nb-soft);
+}
+
+.nb-stat-delta {
+  font-family: var(--nb-mono);
+  font-size: 12px;
+  color: var(--nb-soft);
+}
+
+/* ---------- data cards: a row that scrolls sideways ---------- */
+
+.nb-cards {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.nb-dcard {
+  flex: 0 0 270px;
+  border: var(--nb-border) solid var(--nb-line);
+  background: var(--nb-surface);
+  color: var(--nb-ink);
+}
+
+.nb-dcard-title {
+  padding: 10px 14px;
+  border-bottom: var(--nb-border) solid var(--nb-line);
+  font-family: var(--nb-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: var(--nb-label-spacing);
+  text-transform: uppercase;
+}
+
+.nb-dcard-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 14px 14px;
+}
+
+/* the source name above a group of lines, e.g. IMGW */
+.nb-dcard-group {
+  margin-top: 6px;
+  font-family: var(--nb-mono);
+  font-size: 11px;
+  letter-spacing: var(--nb-label-spacing);
+  text-transform: uppercase;
+  color: var(--nb-muted);
+}
+
+.nb-dcard-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.nb-dcard-line > :last-child {
+  font-family: var(--nb-mono);
+  white-space: nowrap;
+}
+
+/* a bold name with a small value under it, inside a card line */
+.nb-two-line {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nb-two-line span {
+  font-family: var(--nb-mono);
+  font-size: 11px;
+  color: var(--nb-muted);
+}
+
+/* ---------- phones ---------- */
+
+@media (max-width: 900px) {
+  .st-key-nbbar {
+    padding: 8px 16px;
+  }
+
+  .st-key-nbpage {
+    padding: 18px 16px 28px;
+    gap: 14px;
+  }
+
+  .nb-header h1 {
+    font-size: 24px;
+  }
+
+  .nb-stat-value {
+    font-size: 32px;
+  }
+}

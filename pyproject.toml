@@ -5,8 +5,13 @@ description = "Air quality forecasts for Wrocław: Streamlit app"
 requires-python = ">=3.14"
 dependencies = [
     "boto3>=1.43",
+    "catboost>=1.2.10",
     "duckdb>=2.0.0",
+    "holidays>=0.109",
+    "lightgbm>=4.7.0",
+    "onnxruntime>=1.32.0",
     "pandas>=3.1.1",
+    "scikit-learn>=1.9.1",
     "streamlit==1.66.1",
     "tzdata>=2026.6",
     "xgboost-cpu>=3.4",   # same `import xgboost`, without the GPU library plain xgboost pulls in
@@ -24,7 +29,10 @@ dev = [
 [tool.ruff]
 line-length = 130
 src = ["src"]   # so `import config` sorts as first-party
-extend-exclude = ["src/ui"]   # the pixel-neubrutal style kit, copied in as-is
+extend-exclude = [
+    "src/models/features.py",   # copied from the training notebook, kept as it is there
+    "docs_diagrams",            # the notebook and docs, kept as they are
+]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
@@ -38,5 +46,12 @@ warn_unused_ignores = true
 no_implicit_optional = true
 
 [[tool.mypy.overrides]]
-module = "ui.*"   # the style kit, copied in as-is
+module = ["models.features", "lightgbm.*", "catboost.*", "sklearn.*", "xgboost.*", "onnxruntime.*"]
 ignore_errors = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]   # import config, data, models the way the app does
+markers = ["contract: reads the real gold files from S3, needs AWS access (mise run test-contract)"]
+addopts = "-m 'not contract'"   # the contract tests run only when asked for
